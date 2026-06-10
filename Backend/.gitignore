@@ -1,0 +1,4 @@
+logs/
+*.log
+.env
+config/firebase-service-account.json

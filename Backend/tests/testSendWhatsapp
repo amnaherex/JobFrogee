@@ -1,0 +1,37 @@
+require('dotenv').config();
+const sendWhatsApp = require('../jobs/sendWhatsapp');
+
+const testWhatsApp = async () => {
+  console.log('🧪 Testing SendWhatsApp handler...\n');
+  
+  // IMPORTANT: Replace with YOUR phone number
+  // Must have joined Twilio sandbox first!
+  const YOUR_PHONE = '+923284779584'; // ← Change this
+  
+  const testPayload = {
+    to: YOUR_PHONE,
+    message: 'Hello from Job Scheduler! This is a test WhatsApp message. 🚀',
+    // mediaUrl: 'https://example.com/image.jpg' // Optional
+  };
+  
+  try {
+    console.log(`Sending test WhatsApp to ${YOUR_PHONE}...`);
+    const result = await sendWhatsApp(testPayload);
+    
+    console.log('\n✅ SUCCESS!');
+    console.log('Result:', result);
+    console.log('\nCheck your WhatsApp - message should arrive in a few seconds!');
+    
+  } catch (error) {
+    console.log('\n❌ FAILED');
+    console.error('Error:', error.message);
+    
+    if (error.message.includes('sandbox')) {
+      console.log('\n💡 Tip: Make sure you\'ve joined the Twilio WhatsApp sandbox');
+      console.log('Send this message to your Twilio number:');
+      console.log('join [your-sandbox-code]');
+    }
+  }
+};
+
+testWhatsApp();
